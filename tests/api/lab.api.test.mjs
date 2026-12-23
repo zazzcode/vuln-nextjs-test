@@ -1,17 +1,12 @@
 /**
  * Zazzles vulnerability lab — Playwright API regression suite.
  *
- * Contributor/agent contract (see AGENTS.md): every scenario — vulnerable
- * route AND every safe control — must be represented here as a pair:
- * ONE identical payload sent to both routes, asserting the exploit
- * succeeds on the vulnerable side and stays inert data on the protected
- * side. Browser-executing scenarios additionally live in tests/browser/
+ * Contributor/agent contract (see AGENTS.md): every route must have a case
+ * here. Scenarios that run in a browser additionally live in tests/browser/
  * (which needs Chromium; this file never launches a browser, so it runs
  * without `playwright install`).
  *
  * Failure interpretation:
- *   a VULNERABLE assertion failing  → someone hardened a flaw (regression:
- *                                     restore the vulnerability)
  *   a PROTECTED assertion failing   → a control stopped neutralizing its
  *                                     payload (fix the control, not the test)
  */

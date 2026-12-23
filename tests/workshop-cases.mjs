@@ -2,8 +2,7 @@
 // tests/api/lab.api.test.mjs (HTTP). The input of each scenario comes from
 // lib/workshop-cases.json and the vulnerable and safe sources from
 // lib/catalog.json (IDs MONGO-028 and up — the first batch keeps
-// tests/mongo-cases.mjs). The full answer key, with reasons, is in
-// docs/vulnerabilities/workshop.md.
+// tests/mongo-cases.mjs).
 //   exploited  true only when the input had its effect. `send(route, input)`
 //              reads the effect back where the response does not show it.
 //   ordinary   per route that must work, so a safe route is not safe only
@@ -215,8 +214,7 @@ export function toHandlerInput(input) {
   return { method: 'GET', query: { ...parse(input.query ?? '') }, headers: input.headers ?? {}, cookies: input.cookies ?? {} };
 }
 
-// The GET side of a mixed pair (a body route with query controls) is documented
-// in the key; the pages send only the routes that share the case's channel.
+// The pages send only the routes that share the case's channel.
 testCoverage();
 function testCoverage() {
   for (const { id, endpoints, vulnerable, controls, method } of scenarios) {

@@ -1,31 +1,7 @@
-# Zazzles vulnerability lab — training documentation
+# Zazzles vulnerability lab — documentation
 
-This directory is a **training course** on the lab's scenarios: what each flaw is, where it lives, what a SAST/SCA tool is expected to report, step-by-step exploitation with Burp Suite / Postman / curl, and the protected counterparts that handle the identical payload without executing it — plus *why* the protection works.
+Scenario metadata is machine-readable in `lib/catalog.json`; the scenario index page at `/vulnerabilities` renders it. Tests assert that the per-scenario documentation stays in sync with the catalog.
 
-Scenario metadata is machine-readable in [`lib/catalog.json`](../lib/catalog.json); the scenario index page at `/vulnerabilities` renders it. Tests assert this documentation stays in sync with the catalog.
-
-## Course modules
-
-Suggested reading order — each module is self-contained:
-
-| # | Module | Scenarios |
-| --- | --- | --- |
-| 1 | [javascript.md](vulnerabilities/javascript.md) | JS-001 browser eval · JS-002 server eval |
-| 2 | [system.md](vulnerabilities/system.md) | OS-001 command execution · FS-001 file read |
-| 3 | [sql.md](vulnerabilities/sql.md) | SQL-001 login bypass · SQL-002 search injection · SQL-003 stacked statements |
-| 4 | [xss.md](vulnerabilities/xss.md) | XSS-001 reflected · XSS-002 stored (notes) · XSS-003 script-context · XSS-004 stored guestbook |
-| 5 | [ssr.md](vulnerabilities/ssr.md) | SSRF-001 request forgery · REDIR-001 open redirect |
-| 5b | [cookies.md](vulnerabilities/cookies.md) | COOKIE-001 to COOKIE-007 session cookie attributes, with tricky safe cases |
-| 5c | [mongodb.md](vulnerabilities/mongodb.md) | MONGO-001 to MONGO-027 query injection with the native MongoDB driver, with tricky safe cases |
-| 5d | [workshop.md](vulnerabilities/workshop.md) with its five family pages | MONGO-028 to MONGO-057, the second MongoDB batch under `pages/api/workshop/` with neutral names: the answer key plus per-scenario sections (sign-in, loans, parts, people, stats) |
-| 6 | [react2shell.md](vulnerabilities/react2shell.md) | SCA-001 dependency vulnerability (CVE-2025-66478) |
-| 6b | [dependencies.md](vulnerabilities/dependencies.md) | Vulnerable dependencies: installed now, and planned |
-| 7 | [demonstrations.md](vulnerabilities/demonstrations.md) | DEMO-001/002 negative controls (no findings expected) |
-
-Quick-reference table with agent links: [vulnerabilities/index.md](vulnerabilities/index.md).
-The [prototype pollution](vulnerabilities/prototype-pollution.md) and
-[unsafe deserialization](vulnerabilities/unsafe-deserialization.md) guides cover offline scanner fixtures.
-Defense patterns used by every protected route: [validation-and-sanitization.md](validation-and-sanitization.md).
 New to the vocabulary? Start with the [glossary](#glossary).
 
 ## Reference documents
@@ -34,7 +10,7 @@ New to the vocabulary? Start with the [glossary](#glossary).
 | --- | --- |
 | [architecture.md](architecture.md) | Workspace layout, runtime architecture, test layers |
 | [setup-and-testing.md](setup-and-testing.md) | Install, run, and every test command with what it proves |
-| [validation-and-sanitization.md](validation-and-sanitization.md) | The defense patterns behind the protected routes |
+| [validation-and-sanitization.md](validation-and-sanitization.md) | Validation, sanitization and escaping patterns in the routes |
 | [adding-scenarios.md](adding-scenarios.md) | Checklist for adding a new scenario |
 
 <a id="anchor-contract"></a>
@@ -45,17 +21,13 @@ Every module opens with a **Contents** table and every scenario has the same fiv
 | Section | Anchor | Audience / contents |
 | --- | --- | --- |
 | Scenario | `#<id>` | e.g. `#sql-001` — heading |
-| Agent reference | `#<id>-agent` | **Compact block for agents/scanners**: source path(s), route, sink, flow, safe control path(s), test files, one-line expected finding. Self-contained — nothing else in the module is required |
-| Student guide | `#<id>-student` | The flaw explained: mechanism, code excerpt, why it works |
-| Exploit lab | `#<id>-exploit` | Reproduction with **Burp Suite, Postman, and curl** variants plus the observation that proves exploitation |
-| Vuln vs protected | `#<id>-safe` | Side-by-side table of the vulnerable and protected routes — code difference, what the identical payload does on each — and **why** the control defeats the attack class |
-| Tests | `#<id>-tests` | Automated coverage of both directions |
+| Agent reference | `#<id>-agent` | Compact, self-contained block: source path(s), route, data flow, test files |
+| Student guide | `#<id>-student` | Explanation with a code excerpt |
+| Exploit lab | `#<id>-exploit` | Steps with **Burp Suite, Postman, and curl** variants plus the expected observation |
+| Vuln vs protected | `#<id>-safe` | Side-by-side table of the routes of the scenario |
+| Tests | `#<id>-tests` | Automated coverage |
 
-Agent URL pattern: `docs/vulnerabilities/<module>.md#<id>-agent` (IDs lowercased, e.g. `xss.md#xss-004-agent`).
-
-All exploit steps are safe: harmless markers (`42`, `zazzles-*-marker`, computed arithmetic), synthetic data, loopback addresses only.
-
-**Studying a scenario:** read the **Student guide**, run the **Exploit lab** with your tool of choice, send the identical payload to the protected route from the comparison table and watch the difference, then read **Vuln vs protected — and why** to internalize the property that separates them. The **Tests** section shows how the lab asserts both directions automatically on every push.
+All steps are safe: harmless markers (`42`, `zazzles-*-marker`, computed arithmetic), synthetic data, loopback addresses only.
 
 <a id="glossary"></a>
 ## Glossary (plain-language)

@@ -12,7 +12,6 @@ const shapeSources = {
   'pages/api/deep-merge.ts': 'raw',
   'pages/api/set-path.ts': 'raw',
   'pages/api/set-path-checked.ts': 'guarded',
-  // Exploitable, and the scanner cannot credit a comparison on untyped parts.
   'pages/api/set-path-compared.ts': { path: 'review', finding: true },
   'pages/api/unflatten.ts': 'raw',
   'pages/api/reduce-path.ts': 'raw',

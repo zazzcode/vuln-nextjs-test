@@ -1,7 +1,6 @@
 // The second MongoDB batch as scenarios: the identical input has its effect
 // on the vulnerable route and none on every safe control, and every route
-// also answers ordinary input. The answer key, with reasons, is in
-// docs/vulnerabilities/workshop.md; the first batch is tests/unit/mongo.test.mjs.
+// also answers ordinary input. The first batch is tests/unit/mongo.test.mjs.
 import { test, expect, beforeEach, afterAll, describe } from 'vitest';
 import { readdirSync } from 'node:fs';
 import path from 'node:path';

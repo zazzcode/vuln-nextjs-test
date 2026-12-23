@@ -21,7 +21,7 @@ export default function MongoLab({ scenario }) {
   const { method, endpoints, input } = cases[scenario];
   return <LabLayout title={scenario.toUpperCase()}>
     <nav className="tabs">{Object.keys(cases).map((key) => <Link key={key} href={`/mongo/${key}`}>{key.slice(-3)}</Link>)}</nav>
-    <p>Send the same input to every route and compare the responses. The answers and the reasons are in <code>docs/vulnerabilities/mongodb.md</code>.</p>
+    <p>Send the same input to every route and compare the responses.</p>
     {endpoints.map((endpoint) => <Console key={endpoint} endpoint={endpoint} method={method} input={input} />)}
   </LabLayout>;
 }

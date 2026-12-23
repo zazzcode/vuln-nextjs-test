@@ -1,7 +1,7 @@
 {
   "name": "zazzles-vuln-lab",
   "version": "0.2.0",
-  "description": "Intentional Next.js vulnerabilities and safe controls for Zazzles SAST and SCA testing",
+  "description": "Next.js lab for Zazzles SAST and SCA testing",
   "private": true,
   "scripts": {
     "dev": "next dev -H 127.0.0.1",

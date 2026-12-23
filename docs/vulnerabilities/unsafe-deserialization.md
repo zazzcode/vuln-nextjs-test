@@ -15,7 +15,6 @@ to the data input. An unresolved loader, schema, or required version stays in Re
 | Evidence | Where to find it |
 | --- | --- |
 | Application-code SAST | Zazzles' static Next.js fixtures exercise cookie and body inputs with a data-only parser as the control. [Scanner tests](https://github.com/zazzcode/zazzles/blob/d85d9421435ffaf04d075904fdcabdfc91a426ab/scan/internal/langjs/deserialization_test.go) |
-| Dependency SCA | This lab catalogs React2Shell as `SCA-001` for the affected Next.js dependency in the App Router fixture. [Scenario reference](react2shell.md#sca-001-agent) |
 
 Run the Next.js source-only check from the Zazzles checkout containing the analyzer.
 
