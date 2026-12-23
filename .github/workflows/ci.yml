@@ -77,8 +77,8 @@ jobs:
       - name: React2Shell runtime probe
         run: pnpm test:react2shell
 
-      - name: Raw audit visibility (expected findings, never blocking)
-        run: pnpm audit:lab || echo "::notice::pnpm audit reports the intentional vulnerable pins (see docs/vulnerabilities/react2shell.md)"
+      - name: Raw audit visibility (never blocking)
+        run: pnpm audit:lab || echo "::notice::pnpm audit reports findings"
 
   # Its own job: the result depends on advisories published upstream, so drift
   # must be visible here and must not stop the tests above.

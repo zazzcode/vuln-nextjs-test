@@ -29,7 +29,7 @@ export default function WorkshopLab({ scenario }) {
   const { method, endpoints, input, headers, cookies } = cases[scenario];
   return <LabLayout title={scenario.toUpperCase()}>
     <nav className="tabs">{Object.keys(cases).map((key) => <Link key={key} href={`/workshop/${key}`}>{key.slice(-3)}</Link>)}</nav>
-    <p>Send the same input to every route and compare the responses. The answers and the reasons are in <code>docs/vulnerabilities/workshop.md</code>.</p>
+    <p>Send the same input to every route and compare the responses.</p>
     {endpoints.map((endpoint) => <Console key={endpoint} endpoint={endpoint} method={method} input={input} headers={headers} cookies={cookies} />)}
   </LabLayout>;
 }

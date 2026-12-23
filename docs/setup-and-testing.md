@@ -12,7 +12,7 @@ corepack pnpm --version      # → 11.25.0
 
 Every command below is written as `corepack pnpm …`; substitute `pnpm` if it is already on your PATH at the pinned version.
 
-> pnpm is isolated to this repository — other projects on your machine are not modified (details in the [README](../README.md#setup)), which is what makes it safe to keep vulnerable versions pinned here.
+> pnpm is isolated to this repository — other projects on your machine are not modified (details in the [README](../README.md#setup)).
 
 ## Install
 
@@ -22,7 +22,7 @@ cd vuln-nextjs
 corepack pnpm install
 ```
 
-CI installs with `--frozen-lockfile`. Do not commit changes to `pnpm-lock.yaml` that upgrade the pinned vulnerable dependencies — the pins are the scenarios.
+CI installs with `--frozen-lockfile`.
 
 The MongoDB scenarios need a `mongod` binary. `mongodb-memory-server` downloads MongoDB 8.2.6 (about 80 MB) at the first MongoDB request; run `corepack pnpm test` once to fetch it before `test:api`. Its install script is switched off in `pnpm-workspace.yaml`, so an install alone downloads no binary.
 
@@ -47,16 +47,16 @@ Both bind `127.0.0.1` only. Browse the scenario index at `http://127.0.0.1:3000/
 
 | Command | Requires | Proves |
 | --- | --- | --- |
-| `corepack pnpm test` | nothing (handlers load directly) | Vitest unit suite: SQL bypass/stacked-query exploitation and safe rejections, eval/server arithmetic, shell execution vs literal echo, allowlisted file reads, catalog/docs/path consistency |
+| `corepack pnpm test` | nothing (handlers load directly) | Vitest unit suite: every API handler, and catalog/docs/path consistency |
 | `corepack pnpm lint` | nothing | ESLint across pages, components, lib, tests, scripts |
-| `corepack pnpm test:api` | built + started main app | Playwright **API** suite (`request` fixture — no browser binary needed): all vulnerable/safe pairs, SSR raw vs escaped XSS markup, redirect headers, every page route |
-| `corepack pnpm test:browser` | built main app + Chromium binary | Playwright/Chromium (separate suite from the API tests): XSS and eval payloads **execute** on unsafe pages and **do not execute** on safe pages |
-| `corepack pnpm test:react2shell` | built + started fixture | Server-side execution inside the affected RSC decoder via a computed marker |
-| `corepack pnpm audit:check` | install only | `pnpm audit --prod --json` output matches the committed snapshot `tests/expected-audit.json` — the SCA ground truth |
-| `corepack pnpm audit:update` | install only | Re-snapshot the audit ground truth after reviewing a deliberate change |
-| `corepack pnpm scenario:check` | install only | Every catalog-registered vulnerable/safe route exists and its content hash matches `tests/expected-hashes.json`, and `tests/expected-scanner-findings.json` matches the catalog — scenario ground truth cannot silently change |
-| `corepack pnpm scenario:update` | install only | Re-snapshot the hashes and the scanner-expectations export after a reviewed scenario change |
-| `corepack pnpm audit:lab` | install only | Raw human-readable audit (expected nonzero exit) |
+| `corepack pnpm test:api` | built + started main app | Playwright **API** suite (`request` fixture — no browser binary needed): every registered route, SSR markup, redirect headers, every page route |
+| `corepack pnpm test:browser` | built main app + Chromium binary | Playwright/Chromium (separate suite from the API tests): page behaviour in a real browser |
+| `corepack pnpm test:react2shell` | built + started fixture | Runtime probe of the running fixture |
+| `corepack pnpm audit:check` | install only | `pnpm audit --prod --json` output matches the committed snapshot `tests/expected-audit.json` |
+| `corepack pnpm audit:update` | install only | Re-snapshot the audit output after reviewing a deliberate change |
+| `corepack pnpm scenario:check` | install only | Every catalog-registered route exists and its content hash matches `tests/expected-hashes.json`, and `tests/expected-scanner-findings.json` matches the catalog |
+| `corepack pnpm scenario:update` | install only | Re-snapshot the hashes and the generated export after a reviewed scenario change |
+| `corepack pnpm audit:lab` | install only | Raw human-readable audit (exits nonzero when it reports an advisory) |
 
 The API suite (`test:api`) never launches a browser, so it runs without that download; only the browser suite needs the Chromium binary:
 
@@ -64,13 +64,13 @@ The API suite (`test:api`) never launches a browser, so it runs without that dow
 corepack pnpm exec playwright install chromium
 ```
 
-### Expect intentionally failing audits
+### The raw audit
 
-`corepack pnpm audit --prod` reports the React2Shell advisory (and the other pinned versions) and exits nonzero — that is the SCA scenario working as designed. There is deliberately no strict assertion script; the audit itself is the detection surface for SCA tools. Never “fix” the audit by upgrading `targets/react2shell`.
+`corepack pnpm audit --prod` exits nonzero when it reports an advisory. There is no assertion script per advisory: `audit:check` compares the output with the committed snapshot. After a reviewed dependency change, run `audit:update` and commit the snapshot with that change.
 
 ## CI
 
-`.github/workflows/ci.yml` runs the full matrix on every push and pull request: frozen install → lint → unit tests → builds → Playwright API tests (no browser) → Chromium install → browser tests (separate step) → React2Shell runtime probe, plus an informational (non-blocking) `pnpm audit --prod` so the intended findings stay visible. `audit:check` runs in a separate job, because new upstream advisories change its result at any time and must not stop the tests. All required checks are expected green.
+`.github/workflows/ci.yml` runs the full matrix on every push and pull request: frozen install → lint → unit tests → builds → Playwright API tests (no browser) → Chromium install → browser tests (separate step) → React2Shell runtime probe, plus an informational (non-blocking) `pnpm audit --prod` so its findings stay visible. `audit:check` runs in a separate job, because new upstream advisories change its result at any time and must not stop the tests. All required checks are expected green.
 
 ## Resetting state
 

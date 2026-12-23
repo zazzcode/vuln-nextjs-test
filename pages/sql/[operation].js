@@ -2,7 +2,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import LabLayout from '../../components/LabLayout';
 const examples = {
-  login: { id: 'SQL-001', title: 'Login bypass', defaults: { username: 'alice', password: 'alice-lab-only' }, payload: { username: "admin' --", password: 'wrong-password' } },
+  login: { id: 'SQL-001', title: 'Login', defaults: { username: 'alice', password: 'alice-lab-only' }, payload: { username: "admin' --", password: 'wrong-password' } },
   products: { id: 'SQL-002', title: 'Product search', defaults: { q: 'mug' }, payload: { q: "' OR true --" } },
   notes: { id: 'SQL-003', title: 'Note creation', defaults: { body: 'A new lab note' }, payload: { body: "lab', 'public'); UPDATE products SET public = true; --" } },
 };
@@ -32,13 +32,13 @@ export default function SqlLab({ operation }) {
   }
   return <LabLayout title={`${example.id} · ${example.title}`}>
     <nav className="tabs">{Object.keys(examples).map((key) => <Link key={key} href={`/sql/${key}`}>{examples[key].title}</Link>)}</nav>
-    <p>Compare the same input against unsafe SQL interpolation and safe parameterized queries. Data is synthetic and held in server memory.</p>
+    <p>Compare the same input in each query mode. Data is synthetic and held in server memory.</p>
     {operation === 'login' && <p>This checks a demo identity; it creates no session. Credentials: alice / alice-lab-only or admin / admin-lab-only.</p>}
-    {operation === 'products' && <p>Two public products should be visible. The unsafe payload also reveals Internal prototype.</p>}
-    {operation === 'notes' && <p>The unsafe sample makes the private product public through a second SQL statement. Check product search afterward, then reset the database.</p>}
-    <form onSubmit={request}><label>Query mode<select value={mode} onChange={(e) => setMode(e.target.value)}><option value="unsafe">Unsafe · intentional SQL injection</option><option value="safe">Safe · parameterized SQL</option><option value="zod">Safe · Zod schema validation + parameters</option></select></label>
+    {operation === 'products' && <p>Two public products should be visible.</p>}
+    {operation === 'notes' && <p>Notes are written to the lab database. Reset it afterward.</p>}
+    <form onSubmit={request}><label>Query mode<select value={mode} onChange={(e) => setMode(e.target.value)}><option value="unsafe">unsafe</option><option value="safe">safe</option><option value="zod">zod</option></select></label>
       {Object.entries(values).map(([key, value]) => <label key={key}>{key}<input value={value} autoComplete="off" onChange={(e) => setValues({ ...values, [key]: e.target.value })} /></label>)}
-      <div className="actions"><button disabled={busy}>Run {mode} example</button><button type="button" onClick={() => setValues(example.payload)}>Load injection example</button><button type="button" onClick={() => setValues(example.defaults)}>Normal input</button><button type="button" disabled={busy} onClick={reset}>Reset SQL data</button></div>
+      <div className="actions"><button disabled={busy}>Run {mode} example</button><button type="button" onClick={() => setValues(example.payload)}>Load example input</button><button type="button" onClick={() => setValues(example.defaults)}>Normal input</button><button type="button" disabled={busy} onClick={reset}>Reset SQL data</button></div>
     </form><p>Endpoint: <code>/api/sql/{mode}/{operation}</code></p>{result && <pre aria-live="polite">{JSON.stringify(result, null, 2)}</pre>}
   </LabLayout>;
 }

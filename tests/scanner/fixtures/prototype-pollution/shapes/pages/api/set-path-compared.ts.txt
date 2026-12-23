@@ -2,8 +2,6 @@ import type { NextApiRequest, NextApiResponse } from 'next';
 
 const store: Record<string, any> = {};
 
-// Bypassable: the comparison has no type test, so the path
-// [["__proto__"], "polluted"] passes it and reaches Object.prototype.
 function setIn(target: Record<string, any>, path: any[], value: unknown) {
   let cursor = target;
   for (let i = 0; i < path.length - 1; i++) {

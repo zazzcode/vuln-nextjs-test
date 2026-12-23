@@ -17,7 +17,7 @@ test('XSS-004 storage: guestbook comments round-trip verbatim through the parame
   const payload = `<img src=x onerror="window.__zazzlesXss='stored-marker'">`;
   const created = await request(comments, { body: { author: 'tester', body: payload } });
   expect(created.status).toBe(201);
-  expect(created.data.comments[0].body).toBe(payload); // stored verbatim — the flaw is rendering, not storage
+  expect(created.data.comments[0].body).toBe(payload); // stored verbatim
   const after = await request(comments, { method: 'GET' });
   expect(after.data.comments.some((c) => c.body === payload)).toBe(true);
 });

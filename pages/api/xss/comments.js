@@ -3,9 +3,7 @@ import http from '../../../lib/http.cjs';
 const { getDatabase } = database;
 const { endpoint, validText } = http;
 
-// Guestbook storage for XSS-004. Storage is deliberately SAFE (parameterized
-// INSERT): the scenario's flaw is how pages render the stored rows, so both
-// the unsafe and the sanitized page share this endpoint.
+// Guestbook storage for XSS-004. The guestbook pages share this endpoint.
 export default endpoint(['GET', 'POST'], async (req, res) => {
   const db = await getDatabase();
   if (req.method === 'GET') {

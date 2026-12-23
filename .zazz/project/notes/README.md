@@ -18,7 +18,7 @@ Newest first.
 | Written (UTC) | Note | What it holds |
 | --- | --- | --- |
 | 2026-11-25 21:55 | [Session: inputs that reach three workshop controls](2026-11-25T21-55-02Z_session-workshop-controls.md) | The second MongoDB batch re-verified; three controls whose tests could not fail; the fix and its evidence |
-| 2026-11-25 21:55 | [Project state](2026-11-25T21-55-02Z_project-state.md) | What is built, why the pins are pins, where the work stands, environment and server facts |
+| 2026-11-25 21:55 | [Project state](2026-11-25T21-55-02Z_project-state.md) | What is built, versions, where the work stands, environment and server facts |
 | 2026-11-25 21:55 | [Ground truth](2026-11-25T21-55-02Z_ground-truth-snapshots.md) | Why expected findings are compared against generated files |
 | 2026-11-25 21:55 | [Test suites](2026-11-25T21-55-02Z_test-suites.md) | Why the API and browser suites are separate, and what the Playwright suite is for |
 | 2026-11-25 21:55 | [Documentation style](2026-11-25T21-55-02Z_documentation-style.md) | The training-course rules for `docs/vulnerabilities/` |
