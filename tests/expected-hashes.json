@@ -176,5 +176,5 @@
   "pages/xss/unsafe/reflected.js": "bb2366dd4501b32e46d39c1ba5ce7d8ee87c3b90d62883dcde1746a1c8609d47",
   "pages/xss/unsafe/script-context.js": "5da23b3abec8fb592b0f39edded82ffc84cf0d73d56dbc75f05154e01c0a3f2d",
   "pages/xss/unsafe/stored.js": "c401cb254b7ee2d90df52d3f893f1c8600dd8a7b3669472e42ed4f663b66dc2c",
-  "targets/react2shell/package.json": "c2f9027a95fbfc7cbfd0012729973964017d8a3c568bae41d7853d916a38e2cb"
+  "targets/react2shell/package.json": "d6a68fa499eb716e02ea7540cfffb28212279ff5c4bc3e54f4c6b7a171ee0999"
 }
