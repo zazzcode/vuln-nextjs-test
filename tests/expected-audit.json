@@ -1,105 +1,16 @@
 {
-  "advisories": {
-    "1251537": {
-      "findings": [
-        {
-          "version": "3.4.18",
-          "paths": [
-            ".>isomorphic-dompurify>dompurify"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1251537,
-      "title": "DOMPurify SAFE_FOR_TEMPLATES bypass: nested <form> makes a template expression reassemble when sanitized output is reparsed",
-      "module_name": "dompurify",
-      "vulnerable_versions": "<3.5.0",
-      "patched_versions": ">=3.5.0",
-      "severity": "high",
-      "cwe": "CWE-79, CWE-1336",
-      "github_advisory_id": "GHSA-hrxw-jjj6-2g2j",
-      "url": "https://github.com/advisories/GHSA-hrxw-jjj6-2g2j"
-    },
-    "1252398": {
-      "findings": [
-        {
-          "version": "7.5.0",
-          "paths": [
-            ".>mongodb-memory-server>mongodb-memory-server-core>mongodb"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1252398,
-      "title": "MongoDB Node.js driver SRV validation can redirect database traffic outside the expected domain",
-      "module_name": "mongodb",
-      "vulnerable_versions": ">=3.3.3 <7.8.0",
-      "patched_versions": ">=7.8.0",
-      "severity": "critical",
-      "cwe": "CWE-180",
-      "github_advisory_id": "GHSA-qmhq-mh7j-xr7c",
-      "url": "https://github.com/advisories/GHSA-qmhq-mh7j-xr7c"
-    },
-    "1252399": {
-      "findings": [
-        {
-          "version": "7.5.0",
-          "paths": [
-            ".>mongodb-memory-server>mongodb-memory-server-core>mongodb"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1252399,
-      "title": "MongoDB Node.js driver timeout can expose other users’ database replies",
-      "module_name": "mongodb",
-      "vulnerable_versions": ">=7.0.0 <7.8.0",
-      "patched_versions": ">=7.8.0",
-      "severity": "high",
-      "cwe": "CWE-226",
-      "github_advisory_id": "GHSA-77w5-j825-v4qm",
-      "url": "https://github.com/advisories/GHSA-77w5-j825-v4qm"
-    },
-    "1252655": {
-      "findings": [
-        {
-          "version": "7.5.0",
-          "paths": [
-            ".>mongodb-memory-server>mongodb-memory-server-core>mongodb"
-          ],
-          "dev": false,
-          "optional": false,
-          "bundled": false
-        }
-      ],
-      "id": 1252655,
-      "title": "MongoDB Node.js Driver: OIDC ENVIRONMENT confusion bypasses ALLOWED_HOSTS and leaks human-callback bearer tokens",
-      "module_name": "mongodb",
-      "vulnerable_versions": ">=6.7.0 <7.9.0",
-      "patched_versions": ">=7.9.0",
-      "severity": "moderate",
-      "cwe": "CWE-923",
-      "github_advisory_id": "GHSA-c5cf-gf4q-92vj",
-      "url": "https://github.com/advisories/GHSA-c5cf-gf4q-92vj"
-    }
-  },
+  "advisories": {},
   "metadata": {
     "vulnerabilities": {
       "info": 0,
       "low": 0,
-      "moderate": 1,
-      "high": 2,
-      "critical": 1
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
     },
-    "dependencies": 101,
+    "dependencies": 100,
     "devDependencies": 0,
     "optionalDependencies": 55,
-    "totalDependencies": 156
+    "totalDependencies": 155
   }
 }

@@ -8,3 +8,10 @@ allowBuilds:
   sharp: false
   # The mongod binary is fetched at first use, not at install.
   mongodb-memory-server: false
+
+# undici carries several high-severity advisories; its parent jsdom (via
+# isomorphic-dompurify) does not move it within range, and no isomorphic-dompurify
+# release pulls a fixed copy, so force the patched line. Remove once a parent
+# release installs undici >= 8.14.1 on its own.
+overrides:
+  undici: '8.14.1'
