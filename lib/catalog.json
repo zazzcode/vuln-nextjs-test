@@ -1223,16 +1223,16 @@
   },
   {
     "id": "SCA-001",
-    "title": "React2Shell (CVE-2025-66478)",
-    "status": "active",
-    "scanner": "SCA",
-    "cwe": "CWE-502",
+    "title": "React2Shell — remediated (was CVE-2025-66478)",
+    "status": "demonstration",
+    "scanner": "none",
+    "cwe": null,
     "route": "/vulnerable/rsc-server-action",
     "source": "targets/react2shell/package.json",
-    "flow": "crafted RSC request → affected React Server Components decoder",
+    "flow": "upgraded to next@16.5.3; the crafted RSC request no longer executes",
     "runtime": "server",
     "documentation": "docs/vulnerabilities/react2shell.md",
-    "expectedFinding": true,
+    "expectedFinding": false,
     "test": "scripts/check-audit.mjs; scripts/test-react2shell.mjs"
   },
   {

@@ -61,13 +61,13 @@ Full details: [docs/setup-and-testing.md](docs/setup-and-testing.md).
 ## Repository layout
 
 ```
-├── pages/                  # main lab (Pages Router, Next 13)
+├── pages/                  # main lab (Pages Router, Next 16)
 │   ├── api/sql/{safe,unsafe}/   # SQL routes (PGlite)
 │   ├── api/mongo/          # MongoDB routes (native driver)
 │   ├── api/secure/         # command and file routes
 │   ├── xss/{safe,unsafe}/  # markup rendering pages
 │   └── vulnerable/, secure/
-├── targets/react2shell/    # next@15.0.4 App Router fixture
+├── targets/react2shell/    # next@16.5.3 App Router fixture
 ├── lib/catalog.json        # scenario metadata (single source of truth)
 ├── tests/unit/             # Vitest
 ├── tests/browser/          # Playwright

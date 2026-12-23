@@ -1,12 +1,11 @@
 /** @type {import('next').NextConfig} */
 module.exports = {
   reactStrictMode: true,
-  // Keep PGlite's WASM and DOMPurify's jsdom in their installed Node packages.
-  webpack(config, { isServer }) {
-    if (isServer) {
-      config.externals.push({ '@electric-sql/pglite': 'commonjs @electric-sql/pglite' });
-      config.externals.push({ 'isomorphic-dompurify': 'commonjs isomorphic-dompurify' });
-    }
-    return config;
-  },
+  // Next 16's `next dev` writes an AGENTS.md instruction block for coding
+  // agents and an upgrade block; keep both out of this repository.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  // Keep PGlite's WASM and DOMPurify's jsdom loading from their installed Node
+  // packages instead of being bundled (was a server webpack external on 13).
+  serverExternalPackages: ['@electric-sql/pglite', 'isomorphic-dompurify'],
 };

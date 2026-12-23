@@ -1,7 +1,9 @@
 module.exports = {
   reactStrictMode: true,
-  // The workspace's hoisted tooling shadows @babel/core for next's embedded
-  // lint pass. Lint this package with the root `pnpm lint` instead.
-  // Use caution if you add dependencies here.
+  // Next 16's `next dev` writes an AGENTS.md instruction block for coding
+  // agents and an upgrade block; keep both out of this repository.
+  agentRules: false,
+  experimental: { agentUpgrade: false },
+  // Lint this package with the root `pnpm lint`; its own lint pass is off.
   eslint: { ignoreDuringBuilds: true },
 };

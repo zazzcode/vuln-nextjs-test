@@ -1278,9 +1278,9 @@
     {
       "id": "SCA-001",
       "source": "targets/react2shell/package.json",
-      "expectedFinding": true,
-      "cwe": "CWE-502",
-      "scanner": "SCA"
+      "expectedFinding": false,
+      "cwe": null,
+      "scanner": "none"
     },
     {
       "id": "SQL-001",

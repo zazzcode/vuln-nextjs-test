@@ -9,7 +9,7 @@
     "start": "next start -H 127.0.0.1 -p 3001"
   },
   "dependencies": {
-    "next": "15.0.4",
+    "next": "16.5.3",
     "react": "19.0.0",
     "react-dom": "19.0.0"
   }

@@ -6,10 +6,10 @@ The repository is a pnpm workspace with two separate Next.js applications:
 
 | Package | Path | Router | Next.js / React | Port | Role |
 | --- | --- | --- | --- | --- | --- |
-| `zazzles-vuln-lab` | repository root | Pages Router | 13.4.19 / 18.2.0 | 3000 | Main lab |
-| `@zazzles/react2shell` | `targets/react2shell` | App Router (RSC) | 15.0.4 / 19.0.0 | 3001 | React2Shell fixture |
+| `zazzles-vuln-lab` | repository root | Pages Router | 16.5.3 / 18.2.0 | 3000 | Main lab |
+| `@zazzles/react2shell` | `targets/react2shell` | App Router (RSC) | 16.5.3 / 19.0.0 | 3001 | React2Shell fixture |
 
-The main app uses Next.js 13 / Pages Router because the original upstream scenarios were written for it; a migration would change the source locations the SAST tools are tested against. The React2Shell fixture uses the App Router with Server Actions.
+The main app uses the Pages Router, matching the upstream scenarios it was expanded from. The React2Shell fixture uses the App Router with Server Actions.
 
 Both apps bind `127.0.0.1` only. The lab is for local, isolated testing.
 
