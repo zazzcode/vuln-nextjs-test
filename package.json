@@ -10,7 +10,7 @@
     "dev:react2shell": "pnpm --filter @zazzles/react2shell dev",
     "build:react2shell": "pnpm --filter @zazzles/react2shell build",
     "start:react2shell": "pnpm --filter @zazzles/react2shell start",
-    "lint": "eslint --ext .js,.mjs,.cjs pages components lib tests scripts next.config.js vitest.config.mjs playwright.config.mjs targets/react2shell/app",
+    "lint": "eslint pages components lib tests scripts next.config.js vitest.config.mjs playwright.config.mjs targets/react2shell/app",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:api": "playwright test tests/api",
@@ -34,8 +34,8 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1",
-    "eslint": "8.48.0",
-    "eslint-config-next": "13.4.19",
+    "eslint": "10.17.0",
+    "eslint-config-next": "16.5.3",
     "vitest": "5.1.0"
   },
   "packageManager": "pnpm@11.25.0",

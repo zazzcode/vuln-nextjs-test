@@ -9,9 +9,12 @@ allowBuilds:
   # The mongod binary is fetched at first use, not at install.
   mongodb-memory-server: false
 
-# undici carries several high-severity advisories; its parent jsdom (via
-# isomorphic-dompurify) does not move it within range, and no isomorphic-dompurify
-# release pulls a fixed copy, so force the patched line. Remove once a parent
-# release installs undici >= 8.14.1 on its own.
+# Two transitive dev-tool packages carry advisories and their parents do not
+# move them within range, so pin the patched versions. Remove each when a
+# parent release installs the fixed version on its own.
+#   undici      >= 8.14.1  (via isomorphic-dompurify -> jsdom; TLS bypass, DoS)
+#   cross-spawn >= 7.1.2   (via eslint; command/argument injection on Windows,
+#                          GHSA-ghv9-86vm-4v8m critical + GHSA-m6qr / GHSA-w3gc)
 overrides:
   undici: '8.14.1'
+  cross-spawn: '7.1.2'
